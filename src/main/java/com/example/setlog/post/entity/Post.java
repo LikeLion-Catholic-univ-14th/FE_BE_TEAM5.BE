@@ -31,4 +31,6 @@ public class Post {
     )
     @Column(name = "tag")
     private List<String> tags = new ArrayList<>();
+    @ManyToOne
+    private User user;
 }

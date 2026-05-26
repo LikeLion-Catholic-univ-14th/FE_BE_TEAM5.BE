@@ -2,6 +2,7 @@ package com.example.setlog.post.controller;
 
 import com.example.setlog.post.dto.PostRequestDTO;
 import com.example.setlog.post.dto.PostResponseDTO;
+import com.example.setlog.post.entity.Post;
 import com.example.setlog.post.service.PostService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -22,9 +23,9 @@ public class PostController {
     public List<PostResponseDTO> findAll(){
         return postService.findAll();
     }
-    @GetMapping("/{id}")
-    public PostResponseDTO findById(@PathVariable Long id){
-        return postService.findById(id);
+    @GetMapping("/users/{userId}")
+    public List<PostResponseDTO> findByUser(@PathVariable Long userId){
+        return postService.findByUser(userId);
     }
     @PutMapping("/{id}")
     public PostResponseDTO update(
